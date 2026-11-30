@@ -31,48 +31,457 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener('resize', () => { resizeCanvas(); draw(); });
 
-// ===================== СПРАЙТЫ =====================
 const SPRITES = {
-  hero_warrior: { rows: ['..ssss..','.sSSSSs.','.sHhhHs.','.sHhHHs.','..sSSs..','.sBBBBs.','..sSSs..','.sS..Ss.'], pal: {s:'#475569',S:'#94a3b8',H:'#fcd9b8',h:'#1a1a1a',B:'#ef4444'} },
-  hero_rogue:   { rows: ['..dddd..','.dDDDDd.','.dHhhHd.','.dHrrHd.','..dDDd..','.dBBBBd.','..dDDd..','.dD..Dd.'], pal: {d:'#1f2937',D:'#374151',H:'#fcd9b8',h:'#1a1a1a',r:'#ef4444',B:'#111827'} },
-  hero_archer:  { rows: ['..ggyy..','.gGGGGg.','.gHhhHg.','.gHhHHg.','..gGGg..','.gBYBYg.','..gGGg..','.gG..Gg.'], pal: {g:'#14532d',G:'#22c55e',y:'#a16207',H:'#fcd9b8',h:'#1a1a1a',B:'#713f12',Y:'#facc15'} },
-  hero_mage:    { rows: ['...bb...','..bBBb..','.bBBBBb.','.bHhhHb.','..bBBb..','.bBYYBb.','.bBBBBb.','.bB..Bb.'], pal: {b:'#1e3a8a',B:'#3b82f6',H:'#fcd9b8',h:'#1a1a1a',Y:'#38bdf8'} },
-  hero_priest:  { rows: ['..yyyy..','.wWWWWw.','.wHhhHw.','.wHhHHw.','..wWWw..','.wWYYWw.','.wWWWWw.','.wW..Ww.'], pal: {w:'#cbd5e1',W:'#f8fafc',y:'#eab308',Y:'#facc15',H:'#fcd9b8',h:'#1a1a1a'} },
-  hero_buffer:  { rows: ['..yyyy..','.pPPPPp.','.pHhhHp.','.pHhHHp.','..pPPp..','.pPYYPp.','.pPPPPp.','.pP..Pp.'], pal: {p:'#581c87',P:'#a855f7',y:'#facc15',Y:'#fde047',H:'#fcd9b8',h:'#1a1a1a'} },
-  hero:         { rows: ['  ..cc..',' .cCCCCc',' .cHhhHc',' .cHhHHc','  .cCCc.',' .cBCBC.','  .cCCc.',' .cC..Cc'], pal: {c:'#14532d',C:'#4ade80',H:'#fcd9b8',h:'#1a1a1a',B:'#0f172a'} },
-  rat:          { rows: ['..w....w','.ww....w','wwwwwwww','wWWWWWWw','wWKWWKWw','wwWWWWww','.wwwwww.','..pp.pp.'], pal: {w:'#3f3f46',W:'#a1a1aa',K:'#ef4444',p:'#f4a58a'} },
-  goblin:       { rows: ['.gg..gg.','.gggggg.','gGeeGGGg','gGWeeWgg','ggGGGGgg','.gggggg.','..bbbb..','.g.gg.g.'], pal: {g:'#15803d',G:'#4ade80',e:'#fcd9b8',W:'#ef4444',b:'#7f1d1d'} },
-  skeleton:     { rows: ['..wwww..','.wWWWWw.','.wWWWWw.','.wKeKeW.','.wWWWWw.','..wwww..','.wwWWww.','.w.w.w.w'], pal: {w:'#52525b',W:'#e5e5e5',K:'#000000',e:'#ef4444'} },
-  orc:          { rows: ['.pp..pp.','.pppppp.','ppGGGGpp','pGGGGGGp','pGRGGRGp','ppGGGGpp','.pBBBBp.','.p.pp.p.'], pal: {p:'#166534',G:'#4ade80',R:'#7f1d1d',B:'#3f3f46'} },
-  demon:        { rows: ['r..rr..r','rr.rr.rr','rrRRRRrr','rRYRRYRr','rrRRRRrr','.rRRRRr.','.rrBBrr.','rr.rr.rr'], pal: {r:'#991b1b',R:'#ef4444',Y:'#fbbf24',B:'#450a0a'} },
-  boss:         { rows: ['Y..YY..Y','YYrYYrYY','rRRRRRRr','rRYRRYRr','rRRRRRRr','rrRBBBRr','.rrBBrr.','rr.rr.rr'], pal: {r:'#7f1d1d',R:'#ef4444',Y:'#fbbf24',B:'#18181b'} },
-  heal:         { rows: ['..cccc..','..ccc...','..ccc...','.cCCCc..','cCCCCCCc','cCCCCCCc','.cCCCCc.','..cccc..'], pal: {c:'#7f1d1d',C:'#ef4444'} },
-  atk:          { rows: ['....ssss','...sSSSs','..sSSSSs','.ssSSSss','..hSSSs.','.h.hSh..','h..hh...','........'], pal: {s:'#6b7280',S:'#e5e7eb',h:'#fbbf24'} },
-  stairs:       { rows: ['.....sss','....sSSs','...sSSSs','..sSSSSs','.sSSSSSs','sSSSSSSs','sSSSSSSs','ssssssss'], pal: {s:'#78350f',S:'#fbbf24'} },
-  merchant:     { rows: ['  ..yy..',' .yYYYYy',' .yhhhhY',' .yhHHhy','  .yYYy.',' .yBYBy.','  .yYYy.',' .yY..Yy'], pal: {y:'#451a03',Y:'#fbbf24',h:'#1a1a1a',H:'#fcd9b8',B:'#0f172a'} },
-  chest:        { rows: ['........','.yyyyyy.','yYYYYYYy','yYbbbbYy','yYYYYYYy','yYYYYYYy','.yyyyyy.','........'], pal: {y:'#78350f',Y:'#d97706',b:'#fbbf24'} },
-  door:         { rows: ['cccccccc','cDDDDDDc','cDddddDc','cDddddyc','cDddddDc','cDddddDc','cDDDDDDc','cccccccc'], pal: {c:'#451a03',D:'#92400e',d:'#b45309',y:'#fbbf24'} },
-  tavern:       { rows: ['  ..pp..',' .pPPPPp',' .phhhhP',' .phHHhp','  .pPPp.',' .pBPBp.','  .pPPp.',' .pP..Pp'], pal: {p:'#581c87',P:'#c084fc',h:'#1a1a1a',H:'#fcd9b8',B:'#0f172a'} },
-  smith:        { rows: ['  ..rr..',' .rRRRRr',' .rhhhhR',' .rhHHhr','  .rRRr.',' .rBRBr.','  .rRRr.',' .rR..Rr'], pal: {r:'#7c2d12',R:'#f97316',h:'#1a1a1a',H:'#fcd9b8',B:'#1e293b'} }
+  // === 6 ИГРОВЫХ КЛАССОВ (16x16) ===
+  hero_warrior: {
+    rows: [
+      '....s......s....',
+      '....ssSSSSss....',
+      '....sSSSSSSs....',
+      '....sHhhhhHs....',
+      '....sHhHHhHs....',
+      '.....sHHHHs.....',
+      '..bb.sSSSSs..w..',
+      '.bBBbsSYYYs..w..',
+      '.bBYbsSSSSs.www.',
+      '.bBBbsSSSSs..h..',
+      '..bb..sSSs...h..',
+      '......s..s......',
+      '.....ss..ss.....',
+      '.....sS..Ss.....',
+      '....ss....ss....',
+      '................'
+    ],
+    pal: { s:'#334155', S:'#94a3b8', H:'#fcd9b8', h:'#1e293b', Y:'#fbbf24', b:'#1d4ed8', B:'#3b82f6', w:'#e2e8f0' }
+  },
+  hero_rogue: {
+    rows: [
+      '.....dddddd.....',
+      '....dDDDDDDd....',
+      '...dDDDDDDDDd...',
+      '...dDhhhhhhDd...',
+      '...dDhrrrrhDd...',
+      '....dHHHHHHd....',
+      '....rRRRRRRr....',
+      '..w.dDDDDDDd.w..',
+      '..w.dDYYYYDd.w..',
+      '..h.dDDDDDDd.h..',
+      '.....dDDDDd.....',
+      '.....dd..dd.....',
+      '....dd....dd....',
+      '....dD....Dd....',
+      '...dd......dd...',
+      '................'
+    ],
+    pal: { d:'#0f172a', D:'#334155', H:'#fcd9b8', h:'#020617', r:'#dc2626', R:'#ef4444', Y:'#f59e0b', w:'#cbd5e1' }
+  },
+  hero_archer: {
+    rows: [
+      '.....gggggg.....',
+      '....gGGGGGGg..y.',
+      '...gGGGGGGGGgy..',
+      '....gHhhhhHg.y..',
+      '....gHhHHhHg.y..',
+      '.....gHHHHg..y..',
+      '....gGGGGGGgy...',
+      '...gGGBBBBGGy...',
+      '...gGGGGGGGGy...',
+      '....gGGGGGGgy...',
+      '.....gGGGGg..y..',
+      '.....gg..gg..y..',
+      '....gg....gg..y.',
+      '....gG....Gg....',
+      '...yy......yy...',
+      '................'
+    ],
+    pal: { g:'#14532d', G:'#22c55e', H:'#fcd9b8', h:'#1a1a1a', B:'#78350f', y:'#d97706' }
+  },
+  hero_mage: {
+    rows: [
+      '.......bb.......',
+      '......bBBb......',
+      '.....bBBBBb...c.',
+      '....bBBBBBBb.cCc',
+      '..bbBBBBBBBBb.c.',
+      '....bHhhhhHb..y.',
+      '....bHhccHhb..y.',
+      '.....bHHHHb...y.',
+      '....bBBBBBBb..y.',
+      '...bBBYYYYBBb.y.',
+      '...bBBBBBBBBb.y.',
+      '...bBBBBBBBBb.y.',
+      '....bBBBBBBb..y.',
+      '....bb....bb..y.',
+      '...yy......yy...',
+      '................'
+    ],
+    pal: { b:'#1e3a8a', B:'#3b82f6', H:'#fcd9b8', h:'#0f172a', c:'#38bdf8', C:'#e0f2fe', Y:'#fbbf24', y:'#92400e' }
+  },
+  hero_priest: {
+    rows: [
+      '.....YYYYYY.....',
+      '....Y......Y....',
+      '.....wWWWWw.....',
+      '....wWwwwwWw....',
+      '....wWwHHwWw....',
+      '.....wHHHHw...Y.',
+      '....wWWWWWWw.YYY',
+      '...wWWYYYYWWw.Y.',
+      '...wWWWWWWWWw.y.',
+      '...wWWYYYYWWw.y.',
+      '...wWWWWWWWWw.y.',
+      '....wWWWWWWw..y.',
+      '....ww....ww..y.',
+      '...YY......YY...',
+      '................',
+      '................'
+    ],
+    pal: { w:'#94a3b8', W:'#f8fafc', H:'#fcd9b8', Y:'#facc15', y:'#b45309' }
+  },
+  hero_buffer: {
+    rows: [
+      '..............Y.',
+      '.....pppppp..YYY',
+      '....pPPPPPPp.YRR',
+      '....pPhhhhHp.yRR',
+      '....pPhHHhHp.yRR',
+      '.....pHHHHp..y..',
+      '....pPPPPPPp.y..',
+      '...pPPYYYYPPpy..',
+      '...pPPPPPPPPpy..',
+      '....pPPPPPPp.y..',
+      '.....pPPPPp..y..',
+      '.....pp..pp..y..',
+      '....pp....pp.y..',
+      '....pP....Pp.y..',
+      '...YY......YY...',
+      '................'
+    ],
+    pal: { p:'#581c87', P:'#a855f7', H:'#fcd9b8', h:'#1a1a1a', Y:'#fbbf24', R:'#ef4444', y:'#92400e' }
+  },
+  hero: {
+    rows: [
+      '.....gggggg.....',
+      '....gGGGGGGg....',
+      '....gHhhhhHg....',
+      '....gHhHHhHg....',
+      '.....gHHHHg.....',
+      '....gGGGGGGg....',
+      '...gGGBBBBGGg...',
+      '....gGGGGGGg....',
+      '.....gGGGGg.....',
+      '.....gg..gg.....',
+      '....gg....gg....',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    pal: { g:'#14532d', G:'#4ade80', H:'#fcd9b8', h:'#1a1a1a', B:'#0f172a' }
+  },
 
+  // === МОНСТРЫ И БОССЫ (16x16) ===
+  rat: {
+    rows: [
+      '................',
+      '................',
+      '................',
+      '..ww........ww..',
+      '.wPPw......wPPw.',
+      '.wPPwwwwwwwwPPw.',
+      '..wwwwWWWWwwww..',
+      '.wwwwWWWWWWwwww.',
+      '.wwrrWWWWWWrrww.',
+      '.wwwwWWnnWWwwww.',
+      '..wwwwWWWWwwww..',
+      '...wwwwwwwwww.s.',
+      '....ww....ww..s.',
+      '...pp......pp.s.',
+      '...............s',
+      '................'
+    ],
+    pal: { w:'#3f3f46', W:'#71717a', P:'#f4a58a', r:'#ef4444', n:'#18181b', p:'#fda4af', s:'#a1a1aa' }
+  },
+  goblin: {
+    rows: [
+      '................',
+      '....gggggggg....',
+      '.gggGGGGGGGGggg.',
+      'gGGGgGGGGGGgGGGg',
+      '.gggGrrrrrrGggg.',
+      '....GrYYYYrG....',
+      '....GGGGGGGG....',
+      '.....GwwwwG.....',
+      '...bbGGGGGGbb...',
+      '..bBBGGGGGGbBb..',
+      '..bBBGGGGGGbBb..',
+      '...bb.GGGG.bb...',
+      '.....gg..gg.....',
+      '....gg....gg....',
+      '...bb......bb...',
+      '................'
+    ],
+    pal: { g:'#14532d', G:'#22c55e', r:'#7f1d1d', Y:'#facc15', w:'#f8fafc', b:'#78350f', B:'#b45309' }
+  },
+  skeleton: {
+    rows: [
+      '.....wwwwww.....',
+      '....wWWWWWWw....',
+      '...wWWWWWWWWw...',
+      '...wWkkWWkkWw...',
+      '...wWkrWWrkWw...',
+      '....wWWkkWWw....',
+      '.....wWWWWw.....',
+      '......wkwk......',
+      '....wwwwwwww....',
+      '...w.wWWWWw.w...',
+      '..w..wWWWWw..w..',
+      '..w...wwww...w..',
+      '......w..w......',
+      '.....ww..ww.....',
+      '....ww....ww....',
+      '................'
+    ],
+    pal: { w:'#71717a', W:'#e4e4e7', k:'#09090b', r:'#ef4444' }
+  },
+  orc: {
+    rows: [
+      '....gggggggg....',
+      '...gGGGGGGGGg...',
+      '..gGGGGGGGGGGg..',
+      '..gGrrrrrrrrGg..',
+      '..gGrYYrrYYrGg..',
+      '..gGwGGGGGGwGg..',
+      '...gwGGGGGGwg...',
+      '..ssGGGGGGGGss..',
+      '.sSSsBBBBBBsSSs.',
+      '.sSSsBBBBBBsSSs.',
+      '.sSSsBBBBBBsSSs.',
+      '..ss.GGGGGG.ss..',
+      '....gg....gg....',
+      '...gg......gg...',
+      '..ss........ss..',
+      '................'
+    ],
+    pal: { g:'#14532d', G:'#16a34a', r:'#7f1d1d', Y:'#fbbf24', w:'#fef08a', s:'#334155', S:'#64748b', B:'#451a03' }
+  },
+  demon: {
+    rows: [
+      '.rr..........rr.',
+      'rRRr........rRRr',
+      '.rRRrrrrrrrrRRr.',
+      '..rRRRRRRRRRRr..',
+      '..rRYYYYYYYYRr..',
+      '..rRYkkRRkkYRr..',
+      '...rRRRRRRRRr...',
+      '..rRRwwwwwwRRr..',
+      '.rRRRRRRRRRRRRr.',
+      'rRRrRRRRRRRRrRRr',
+      'rRRrRRRRRRRRrRRr',
+      '.rr.RRRRRRRR.rr.',
+      '....rr....rr....',
+      '...rr......rr...',
+      '..kk........kk..',
+      '................'
+    ],
+    pal: { r:'#7f1d1d', R:'#dc2626', Y:'#facc15', k:'#09090b', w:'#fef08a' }
+  },
+  boss: {
+    rows: [
+      'YY....YYYY....YY',
+      'Yrr..YRRRRr..rrY',
+      '.rrrRRRRRRRRrrr.',
+      '.rRRRRRRRRRRRRr.',
+      '.rRYYYYYYYYYYRr.',
+      '.rRYkkRRRRkkYRr.',
+      '..rRRRRRRRRRRr..',
+      '.rRRwwwwwwwwRRr.',
+      'sSSsRRRRRRRRsSSs',
+      'sSSsRBBBBBBBsSSs',
+      'sSSsRBBBBBBBsSSs',
+      '.ss.RRRRRRRR.ss.',
+      '....rr....rr....',
+      '...rr......rr...',
+      '..YY........YY..',
+      '................'
+    ],
+    pal: { Y:'#fbbf24', r:'#7f1d1d', R:'#ef4444', k:'#09090b', w:'#ffffff', s:'#475569', S:'#94a3b8', B:'#18181b' }
+  },
+
+  // === ПРЕДМЕТЫ, ХАБ И ИНТЕРАКТИВ (16x16) ===
+  heal: {
+    rows: [
+      '......yyyy......',
+      '......yYYy......',
+      '.......ww.......',
+      '......wWWw......',
+      '.....wRRRRw.....',
+      '....wRRRRRRw....',
+      '...wRRwRRRRRw...',
+      '...wRRwRRRRRw...',
+      '...wRRRRRRRRw...',
+      '....wRRRRRRw....',
+      '.....wRRRRw.....',
+      '......wwww......',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    pal: { y:'#92400e', Y:'#d97706', w:'#94a3b8', W:'#e2e8f0', R:'#ef4444' }
+  },
+  atk: {
+    rows: [
+      '............ss..',
+      '...........sSSs.',
+      '..........sSSSs.',
+      '.........sSSSs..',
+      '........sSSSs...',
+      '.......sSSSs....',
+      '......sSSSs.....',
+      '.....sSSSs......',
+      '...yy.sSs.......',
+      '....yYys........',
+      '...yYyY.........',
+      '..yYy.y.........',
+      '.yy.............',
+      '................',
+      '................',
+      '................'
+    ],
+    pal: { s:'#64748b', S:'#f1f5f9', y:'#78350f', Y:'#fbbf24' }
+  },
+  stairs: {
+    rows: [
+      '............ssss',
+      '..........ssSSSS',
+      '........ssSSSSSS',
+      '......ssSSSSSSSS',
+      '....ssSSSSSSSSSS',
+      '..ssSSSSSSSSSSSS',
+      'ssSSSSSSSSSSSSSS',
+      'SSSSSSSSSSSSSSSS',
+      'ssssssssssssssss',
+      'SSSSSSSSSSSSSSSS',
+      'ssssssssssssssss',
+      'SSSSSSSSSSSSSSSS',
+      'ssssssssssssssss',
+      '................',
+      '................',
+      '................'
+    ],
+    pal: { s:'#451a03', S:'#d97706' }
+  },
+  merchant: {
+    rows: [
+      '....yyyyyyyy....',
+      '...yYYYYYYYYy...',
+      '..yYYYYYYYYYYy..',
+      '...yHhhhhhhHy...',
+      '...yHhHHHHhHy...',
+      '....yHHHHHHy....',
+      '...yYYYYYYYYy...',
+      '..yYYBBBBBBYYy..',
+      '..yYYBYYYYBYYy..',
+      '..yYYBBBBBBYYy..',
+      '...yYYYYYYYYy...',
+      '....yy....yy....',
+      '...yy......yy...',
+      '................',
+      '................',
+      '................'
+    ],
+    pal: { y:'#78350f', Y:'#f59e0b', H:'#fcd9b8', h:'#1a1a1a', B:'#1e293b' }
+  },
+  chest: {
+    rows: [
+      '................',
+      '................',
+      '...yyyyyyyyyy...',
+      '..yYYYYYYYYYYy..',
+      '.yYYYYYYYYYYYYy.',
+      '.yYYYYbbbbYYYYy.',
+      '.yYYYYbYYbYYYYy.',
+      '.yYYYYbbbbYYYYy.',
+      '.yYYYYYYYYYYYYy.',
+      '.yYYYYYYYYYYYYy.',
+      '..yyyyyyyyyyyy..',
+      '................',
+      '................',
+      '................',
+      '................',
+      '................'
+    ],
+    pal: { y:'#451a03', Y:'#b45309', b:'#fbbf24' }
+  },
+  door: {
+    rows: [
+      '..cccccccccccc..',
+      '.cDDDDDDDDDDDDc.',
+      '.cDddddddddddDc.',
+      '.cDddddddddddDc.',
+'.cDddddddddddDc.',
+'.cDddddddddddDc.',
+'.cDddddddddyyDc.',
+'.cDddddddddyyDc.',
+'.cDddddddddddDc.',
+'.cDddddddddddDc.',
+'.cDddddddddddDc.',
+'.cDddddddddddDc.',
+'.cDDDDDDDDDDDDc.',
+'..cccccccccccc..',
+'................',
+'................'
+],
+pal: { c:'#290f02', D:'#78350f', d:'#b45309', y:'#fbbf24' }
+},
+tavern: {
+rows: [
+'....pppppppp....',
+'...pPPPPPPPPp...',
+'...pPhhhhhhPp...',
+'...pPhHHHHhPp...',
+'....pHHHHHHp....',
+'...pPPPPPPPPp...',
+'..pPPYYYYYYPPp..',
+'..pPPYPPPPYPPp..',
+'...pPPPPPPPPp...',
+'....pp....pp....',
+'...pp......pp...',
+'................',
+'................',
+'................',
+'................',
+'................'
+],
+pal: { p:'#581c87', P:'#a855f7', H:'#fcd9b8', h:'#1a1a1a', Y:'#fbbf24' }
+},
+smith: {
+rows: [
+'.....rrrrrr.....',
+'....rRRRRRRr....',
+'....rHhhhhHr....',
+'....rHhHHhHr....',
+'.....rHHHHr.....',
+'...ssRRRRRRss...',
+'..sSSBBBBBBsSS..',
+'..sSSBBBBBBsSS..',
+'...ssRRRRRRss...',
+'....rr....rr....',
+'...rr......rr...',
+'................',
+'................',
+'................',
+'................',
+'................'
+],
+pal: { r:'#7c2d12', R:'#ea580c', H:'#fcd9b8', h:'#1a1a1a', s:'#334155', S:'#94a3b8', B:'#1e293b' }
+}
 };
 
-
-function drawSprite(name, px, py, cellSize) {
-  const sp = SPRITES[name];
-  if (!sp) return;
-  const pix = cellSize / SPRITE_SIZE;
-  for (let y = 0; y < SPRITE_SIZE; y++) {
-    const row = sp.rows.at(y);
-    for (let x = 0; x < SPRITE_SIZE; x++) {
-      const ch = row.charAt(x);
-      if (ch === ' ' || ch === '.') continue;
-      const col = sp.pal[ch];
-      if (!col) continue;
-      ctx.fillStyle = col;
-      ctx.fillRect(Math.round(px + x * pix), Math.round(py + y * pix), Math.ceil(pix), Math.ceil(pix));
-    }
-  }
+function drawSprite(key, px, py, size) {
+  drawUnit25D(key, px, py, size, key === 'boss', false);
 }
 
 // ===================== СОХРАНЕНИЕ И МЕТАПРОГРЕССИЯ =====================
@@ -2082,12 +2491,32 @@ function showTransferModal(itemIdx) {
 }
 
 function showInventory() {
-  if (gameState !== 'playing' && gameState !== 'inventory') return;
   gameState = 'inventory';
   overlay.style.display = 'flex';
-  overlay.style.justifyContent = 'flex-start';
+  overlay.style.justifyContent = 'center';
 
-  let html = '<h2 style="color:#a78bfa; margin-bottom:4px; font-size:15px;">🎒 Персонаж и Рюкзак</h2>';
+  let html = '';
+
+  // Панель переключения между героями отряда прямо внутри инвентаря
+  if (party && party.length > 1) {
+    html += '<div style="display:flex; gap:5px; width:100%; max-width:360px; margin-bottom:8px; justify-content:center;">';
+    party.forEach((hero, idx) => {
+      if (!hero) return;
+      const rObj = RACES[hero.race] || RACES.human;
+      const cObj = CLASSES[hero.class] || CLASSES.warrior;
+      const isCur = (idx === activeHeroIdx);
+      const shortName = hero.heroName ? hero.heroName.split(' ').at(0) : cObj.name;
+      html += '<button data-inv-hero="' + idx + '" style="flex:1; margin:0; padding:6px 4px; font-size:11px; ' +
+        (isCur
+          ? 'background:#34d399; color:#052e16; border:1.5px solid #a7f3d0;'
+          : 'background:rgba(30,41,59,0.9); color:#e2e8f0; border:1px solid rgba(148,163,184,0.3);') + '">' +
+        rObj.icon + cObj.icon + ' ' + shortName +
+      '</button>';
+    });
+    html += '</div>';
+  }
+
+  html += '<h2>🎒 Персонаж и Рюкзак</h2>';
 
   // Верхняя строка статов
   html += '<div class="stat-grid">';
@@ -2241,6 +2670,18 @@ function showInventory() {
 
   const btnTransfer = document.getElementById('actTransfer');
   if (btnTransfer) btnTransfer.onclick = () => showTransferModal(selectedInv.key);
+
+  overlay.querySelectorAll('[data-inv-hero]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = +btn.dataset.invHero;
+      if (!party.at(idx)) return;
+      activeHeroIdx = idx;
+      player = party.at(idx);
+      selectedInv = null;
+      updateHUD();
+      showInventory();
+    };
+  });
 
   document.getElementById('closeInv').onclick = () => {
     overlay.style.display = 'none';
@@ -2623,7 +3064,7 @@ function draw() {
       const py = vy * CELL;
 
       if (mx < 0 || mx >= MAP_W || my < 0 || my >= MAP_H || !seen[my] || seen[my][mx] === 0) {
-        ctx.fillStyle = '#000';
+        ctx.fillStyle = '#040408';
         ctx.fillRect(px, py, CELL, CELL);
         continue;
       }
@@ -2632,11 +3073,40 @@ function draw() {
       const visible = inRange && hasLineOfSight(player.x, player.y, mx, my);
 
       if (map[my][mx] === 0) {
-        ctx.fillStyle = visible ? '#2d2d44' : '#15151f';
+        // Объёмная каменная стена с верхней гранью
+        ctx.fillStyle = visible ? '#1e2235' : '#0f111a';
         ctx.fillRect(px, py, CELL, CELL);
+
+        // Светлая верхняя кромка стены (эффект глубины)
+        ctx.fillStyle = visible ? '#333a56' : '#181b29';
+        ctx.fillRect(px + 1, py + 1, CELL - 2, Math.max(3, Math.floor(CELL * 0.22)));
+
+        // Тонкая рамка каменного блока
+        ctx.strokeStyle = visible ? 'rgba(148, 163, 184, 0.14)' : 'rgba(255,255,255,0.03)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(px + 0.5, py + 0.5, CELL - 1, CELL - 1);
       } else {
-        ctx.fillStyle = visible ? (floorNum === 0 ? '#2a221a' : '#1a1a2a') : '#0d0d14';
+        // Пол: тёплый деревянный паркет в Хабе или каменные плиты в подземелье
+        if (floorNum === 0) {
+          ctx.fillStyle = visible ? '#292118' : '#14100c';
+        } else {
+          ctx.fillStyle = visible ? '#131622' : '#090b12';
+        }
         ctx.fillRect(px, py, CELL, CELL);
+
+        // Швы между плитками пола
+        ctx.strokeStyle = visible ? 'rgba(255, 255, 255, 0.04)' : 'rgba(255, 255, 255, 0.015)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(px + 0.5, py + 0.5, CELL - 1, CELL - 1);
+
+        // Падающая тень от верхней стены на пол
+        if (my > 0 && map[my - 1] && map[my - 1][mx] === 0) {
+          const shadowGrad = ctx.createLinearGradient(px, py, px, py + CELL * 0.45);
+          shadowGrad.addColorStop(0, 'rgba(0, 0, 0, 0.65)');
+          shadowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = shadowGrad;
+          ctx.fillRect(px, py, CELL, CELL * 0.45);
+        }
       }
     }
   }
@@ -2790,9 +3260,17 @@ function draw() {
       ctx.restore();
     }
   });
+    // Мягкая атмосферная виньетка по краям игрового поля
+  const vig = ctx.createRadialGradient(
+    canvas.width / 2, canvas.height / 2, canvas.width * 0.32,
+    canvas.width / 2, canvas.height / 2, canvas.width * 0.72
+  );
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, 'rgba(2, 4, 12, 0.55)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
 }
-
-
 
 function updateHUD() {
   if (!player) return;

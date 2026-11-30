@@ -507,3 +507,146 @@ canvas {
   border-left-color: #fbbf24;
   background: rgba(251, 191, 36, 0.08);
 }
+
+/* ===================== СОВРЕМЕННЫЙ ТЁМНЫЙ ФЭНТЕЗИ-ИНТЕРФЕЙС ===================== */
+* { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background: radial-gradient(circle at 50% 15%, #1e1b4b 0%, #090910 65%, #040407 100%);
+  color: #f1f5f9;
+  padding: 8px;
+}
+
+/* Верхний HUD с эффектом матового стекла */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 7px 10px;
+  font-weight: 700;
+  font-size: 13px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  margin-bottom: 6px;
+  gap: 6px;
+}
+
+/* Карточки отряда сверху */
+.party-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 6px;
+}
+.party-card {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 5px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.party-card:active { transform: scale(0.95); }
+.party-card.active {
+  border: 1.5px solid #34d399;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.22) 0%, rgba(6, 78, 59, 0.35) 100%);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.4);
+}
+
+/* Игровое поле (Canvas) с объёмной рамкой */
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1.5px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 0, 0, 0.9);
+  background: #07070c;
+}
+
+/* Полоска опыта */
+.exp-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 6px;
+  padding: 5px 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.exp-bar-bg {
+  flex: 1;
+  height: 7px;
+  background: rgba(2, 6, 23, 0.85);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.exp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #fbbf24);
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.7);
+  transition: width 0.25s ease-out;
+}
+
+/* Кнопки умений и крестовина */
+.skill-btn, .quick-btn {
+  background: linear-gradient(180deg, rgba(51, 65, 85, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 3px 0 rgba(2, 6, 23, 0.9), 0 4px 10px rgba(0,0,0,0.4);
+  transition: transform 0.08s;
+}
+.skill-btn:active, .quick-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(2, 6, 23, 0.9);
+}
+.skill-btn.ult {
+  border-color: #fbbf24;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.28) 0%, rgba(120, 53, 15, 0.45) 100%);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.35), 0 3px 0 #451a03;
+}
+
+.controls button {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  color: #f8fafc;
+  font-size: 18px;
+  padding: 12px 0;
+  box-shadow: 0 4px 0 #020617, 0 6px 12px rgba(0,0,0,0.45);
+  transition: transform 0.07s;
+}
+.controls button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #020617;
+  background: #334155;
+}

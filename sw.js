@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dungeon-rpg-v1';
+const CACHE_NAME = 'dungeon-rpg-v1.1';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,8 @@ const ASSETS = [
   './items.js',
   './sound.js',
   './game.js',
-  './manifest.json'
+  './manifest.json',
+  './renderer.js'
 ];
 
 self.addEventListener('install', event => {

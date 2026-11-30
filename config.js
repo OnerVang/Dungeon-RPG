@@ -1,7 +1,7 @@
 // ===================== НАСТРОЙКИ КАРТЫ И БАЛАНСА =====================
 const MAP_W = 48, MAP_H = 48;
 const VIEW = 11;
-const SPRITE_SIZE = 8;
+const SPRITE_SIZE = 16;
 
 const GAME_CONFIG = {
   bagSize: 16,             // Вместимость походного рюкзака
