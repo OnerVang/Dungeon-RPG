@@ -1,0 +1,509 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, system-ui, sans-serif;
+  background: #0a0a12;
+  color: #ddd;
+  padding: 8px;
+}
+
+.hud {
+  display: flex; justify-content: space-between;
+  align-items: center;
+  width: 100%; max-width: 400px;
+  font-size: 13px; margin-bottom: 6px;
+  flex-wrap: nowrap; gap: 4px;
+}
+.hud div { background: rgba(255,255,255,0.06); padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
+.hud span { color: #4ade80; font-weight: 700; }
+.hp span { color: #ef4444; }
+
+canvas {
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(74,222,128,0.15);
+  touch-action: none; max-width: 100%;
+  background: #05050a;
+}
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  min-height: 0 !important;
+  height: auto !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.exit-btn {
+  background: #38bdf8; color: #082f49;
+  border: none; padding: 5px 8px; border-radius: 8px;
+  font-weight: bold; font-size: 12px; cursor: pointer;
+  white-space: nowrap;
+}
+.exit-btn:active { transform: scale(0.95); }
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(2, 64px);
+  gap: 6px; margin-top: 12px;
+}
+.controls button {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px; color: #fff;
+  font-size: 24px; cursor: pointer;
+  transition: background 0.1s;
+}
+.controls button:active { background: rgba(74,222,128,0.4); }
+.c-wait { grid-column: 1; grid-row: 1; font-size: 13px !important; }
+.c-up { grid-column: 2; grid-row: 1; }
+.c-inv { grid-column: 3; grid-row: 1; background: rgba(167,139,250,0.22) !important; border-color: #a78bfa !important; font-size: 22px !important; }
+.c-left { grid-column: 1; grid-row: 2; }
+.c-down { grid-column: 2; grid-row: 2; }
+.c-right { grid-column: 3; grid-row: 2; }
+
+#overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(10, 10, 18, 0.96) !important;
+  color: #f3f4f6 !important;
+  opacity: 1 !important;
+  z-index: 9999 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center !important;
+  padding: 16px 12px;
+  overflow-y: auto;
+}
+
+
+
+
+
+.overlay h2 { margin: 0 0 6px; font-size: 18px; color: #4ade80; }
+.overlay button {
+  margin-top: 6px; padding: 8px 16px;
+  font-size: 13px; font-weight: 600;
+  color: #052e16; background: #4ade80;
+  border: none; border-radius: 8px; cursor: pointer;
+}
+.overlay button:active { transform: scale(0.96); }
+.overlay button:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+.exp-wrap {
+  width: 100%; max-width: 400px;
+  margin-top: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.exp-level { font-size: 12px; color: #4ade80; font-weight: bold; white-space: nowrap; }
+.exp-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+.exp-bar-fill { height: 100%; background: linear-gradient(90deg, #4ade80, #22c55e); width: 0%; transition: width 0.3s; }
+.exp-text { font-size: 10px; color: #888; white-space: nowrap; min-width: 50px; text-align: right; }
+
+.log-bar {
+  position: absolute; bottom: 6px; left: 8px; right: 8px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 8px; pointer-events: none;
+  text-shadow: 0 1px 4px #000, 0 0 2px #000;
+  font-size: 11px; line-height: 1.25;
+}
+.log-left {
+  color: #fbbf24;
+  text-align: left;
+  flex: 1;
+}
+.log-right {
+  text-align: right;
+  font-weight: 600;
+  max-width: 52%;
+}
+.stat-diff {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  font-size: 10px; margin-top: 3px;
+  padding-top: 3px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.diff-up { color: #4ade80; font-weight: 700; }
+.diff-down { color: #ef4444; font-weight: 700; }
+
+
+.hub-sub { color: #888; font-size: 11px; margin-bottom: 8px; }
+.upgrade-list, .shop-list {
+  width: 100%; max-width: 340px;
+  display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;
+}
+.upgrade-row, .shop-item {
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,0.06); padding: 8px 10px; border-radius: 10px;
+  font-size: 12px; text-align: left;
+}
+.upgrade-row .info, .shop-item .info { flex: 1; }
+.upgrade-row .name, .shop-item .name { font-weight: 600; color: #e5e5e5; }
+.upgrade-row .desc, .shop-item .desc { color: #888; font-size: 10px; }
+.upgrade-row .lvl { color: #a78bfa; font-weight: 700; font-size: 11px; }
+.upgrade-row button, .shop-item button {
+  margin: 0 0 0 8px; padding: 7px 10px; font-size: 12px; min-width: 64px;
+  background: #a78bfa; color: #1e1b4b; border-radius: 8px; border: none; cursor: pointer; font-weight: 700;
+}
+.shop-item button { background: #fbbf24; }
+.upgrade-row button:disabled, .shop-item button:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+/* Панель статов */
+.stat-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  width: 100%; max-width: 380px; margin-bottom: 6px;
+}
+.stat-box {
+  background: rgba(255,255,255,0.06); padding: 3px; border-radius: 6px;
+  font-size: 10px; text-align: center;
+}
+.stat-box b { display: block; font-size: 11px; color: #4ade80; }
+
+/* Ячеистый инвентарь: слева силуэт героя, справа сетка ячеек */
+.grid-inv-layout {
+  display: grid; grid-template-columns: 148px 1fr;
+  gap: 8px; width: 100%; max-width: 380px;
+  align-items: start;
+}
+.doll-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+  gap: 4px; justify-content: center;
+  background: radial-gradient(circle, rgba(167,139,250,0.12) 0%, rgba(255,255,255,0.02) 75%);
+  padding: 6px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.bag-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  max-height: 152px; overflow-y: auto;
+  padding: 4px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.slot-cell {
+  aspect-ratio: 1;
+  min-height: 40px;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.14);
+  border-radius: 8px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  cursor: pointer; position: relative;
+  font-size: 18px;
+}
+.slot-cell.empty { opacity: 0.45; font-size: 14px; }
+.slot-cell.selected { box-shadow: 0 0 0 2px #4ade80; background: rgba(74,222,128,0.15); }
+.slot-cell.two-hand-ghost { opacity: 0.35; border-style: dashed; }
+.slot-tag {
+  position: absolute; bottom: 1px; right: 3px;
+  font-size: 8px; font-weight: 700; color: #ccc;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Позиции ячеек на теле человека */
+.doll-helmet  { grid-column: 2; grid-row: 1; }
+.doll-weapon  { grid-column: 1; grid-row: 2; }
+.doll-armor   { grid-column: 2; grid-row: 2; }
+.doll-offhand { grid-column: 3; grid-row: 2; }
+.doll-ring    { grid-column: 1; grid-row: 3; }
+.doll-boots   { grid-column: 2; grid-row: 3; }
+
+/* Карточка выбранного предмета внизу инвентаря */
+.item-inspector {
+  width: 100%; max-width: 380px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px; padding: 6px 8px;
+  margin-top: 6px; text-align: left;
+  min-height: 54px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.inspector-btns { display: flex; gap: 4px; margin-top: 4px; }
+.inspector-btns button { margin: 0; padding: 4px 8px; font-size: 11px; flex: 1; }
+
+/* Списки для Склада */
+.inv-columns {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6px; width: 100%; max-width: 380px;
+  align-items: start; margin-bottom: 6px;
+}
+.inv-col {
+  display: flex; flex-direction: column; gap: 4px;
+  max-height: 210px; overflow-y: auto;
+}
+.inv-row {
+  display: flex; flex-direction: column;
+  background: rgba(255,255,255,0.06); padding: 5px 7px; border-radius: 8px;
+  border-left: 3px solid #666; text-align: left; gap: 3px;
+}
+.inv-row .name { font-weight: 600; font-size: 11px; }
+.inv-row .desc { color: #999; font-size: 10px; }
+.inv-row button { margin: 0; padding: 4px; font-size: 10px; width: 100%; }
+.inv-actions { display: flex; gap: 4px; }
+
+.border-common    { border-color: #a1a1aa !important; }
+.border-uncommon  { border-color: #4ade80 !important; }
+.border-rare      { border-color: #60a5fa !important; }
+.border-epic      { border-color: #c084fc !important; }
+.border-legendary { border-color: #fbbf24 !important; }
+
+.rarity-common    { color: #a1a1aa; border-left-color: #a1a1aa !important; }
+.rarity-uncommon  { color: #4ade80; border-left-color: #4ade80 !important; }
+.rarity-rare      { color: #60a5fa; border-left-color: #60a5fa !important; }
+.rarity-epic      { color: #c084fc; border-left-color: #c084fc !important; }
+.rarity-legendary { color: #fbbf24; border-left-color: #fbbf24 !important; }
+
+.upgrade-list {
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+/* Панель умений и быстрых расходников */
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  gap: 8px;
+  margin-top: 6px;
+}
+.skill-slots, .quick-slots {
+  display: flex;
+  gap: 5px;
+}
+.skill-btn, .quick-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+}
+.skill-btn.ult {
+  border-color: #fbbf24;
+  background: rgba(251,191,36,0.14);
+}
+.skill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cd-badge {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fbbf24;
+}
+.quick-count {
+  position: absolute;
+  bottom: 1px;
+  right: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+/* Выбор расы и класса в Зале Героя */
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  width: 100%;
+  max-width: 340px;
+  margin-bottom: 6px;
+}
+.pick-card {
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 5px 3px;
+  cursor: pointer;
+  text-align: center;
+  font-size: 11px;
+}
+.pick-card.active {
+  border-color: #4ade80;
+  background: rgba(74,222,128,0.16);
+}
+.pick-card .ico { font-size: 16px; display: block; }
+.passive-box {
+  width: 100%;
+  max-width: 340px;
+  background: rgba(167,139,250,0.1);
+  border: 1px solid rgba(167,139,250,0.35);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 10px;
+  color: #ddd;
+  text-align: left;
+  margin-bottom: 6px;
+}
+.talent-btn {
+  background: #34d399; color: #064e3b;
+  border: none; padding: 5px 7px; border-radius: 8px;
+  font-weight: bold; font-size: 12px; cursor: pointer;
+  white-space: nowrap;
+}
+.talent-btn.has-points {
+  background: #fbbf24; color: #1e1b4b;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
+}
+.spec-card {
+  width: 100%; max-width: 340px;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(167,139,250,0.4);
+  border-radius: 10px; padding: 10px;
+  margin-bottom: 8px; text-align: left; cursor: pointer;
+}
+.spec-card:hover { border-color: #4ade80; background: rgba(74,222,128,0.1); }
+.talent-row {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; max-width: 350px;
+  background: rgba(255,255,255,0.06);
+  border-left: 3px solid #a78bfa;
+  padding: 8px 10px; border-radius: 8px;
+  margin-bottom: 6px; text-align: left; gap: 8px;
+}
+.talent-row button {
+  margin: 0; padding: 6px 10px; font-size: 12px; min-width: 56px;
+}
+/* Панель отряда над игровым полем */
+.party-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 6px;
+}
+.party-card {
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.14);
+  border-radius: 8px;
+  padding: 4px 3px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  font-size: 11px;
+}
+.party-card.active {
+  border-color: #4ade80;
+  background: rgba(74,222,128,0.16);
+  box-shadow: 0 0 8px rgba(74,222,128,0.3);
+}
+.party-card.dead {
+  opacity: 0.35;
+  border-color: #ef4444;
+}
+.party-hp-bg {
+  width: 100%;
+  height: 4px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 3px;
+}
+.party-hp-fill {
+  height: 100%;
+  background: #ef4444;
+  transition: width 0.2s;
+}
+.ult-ready-btn {
+  margin-top: 3px;
+  width: 100%;
+  padding: 2px 0 !important;
+  font-size: 9px !important;
+  font-weight: 800;
+  background: #fbbf24 !important;
+  color: #1e1b4b !important;
+  border-radius: 4px !important;
+  animation: pulseUlt 1.2s infinite;
+}
+@keyframes pulseUlt {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Карточки героев в Таверне */
+.tavern-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 360px;
+  background: rgba(255,255,255,0.06);
+  border-left: 3px solid #a78bfa;
+  border-radius: 8px;
+  padding: 7px 9px;
+  margin-bottom: 6px;
+  text-align: left;
+  gap: 6px;
+}
+.tavern-card.in-squad {
+  border-left-color: #4ade80;
+  background: rgba(74,222,128,0.08);
+}
+.tavern-card button {
+  margin: 0;
+  padding: 5px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.skill-info-btn {
+  width: 26px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(167, 139, 250, 0.5);
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+}
+.skill-desc-card {
+  width: 100%;
+  max-width: 350px;
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid #60a5fa;
+  border-radius: 8px;
+  padding: 7px 9px;
+  margin-bottom: 6px;
+  text-align: left;
+}
+.skill-desc-card.ult {
+  border-left-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+}

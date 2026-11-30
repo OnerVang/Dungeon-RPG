@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Подземелье RPG</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- HUD верхний -->
+<div class="hud" id="gameHud" style="display: none;">
+  <div class="hp">❤️ <span id="hp">20</span>/<span id="maxhp">20</span></div>
+  <div>⚔️ <span id="atk">3</span></div>
+  <div>🛡️ <span id="def">0</span></div>
+  <div>🪙 <span id="gold">0</span></div>
+  <button class="exit-btn" id="soundBtn" onclick="SoundEngine.toggleMute()" title="Звук и музыка" style="background:rgba(255,255,255,0.14); color:#fff;">🔊</button>
+  <button class="talent-btn" id="talentBtn" onclick="openTalentsForce()" title="Специализация и таланты">🌳<span id="tpBadge"></span></button>
+  <button class="exit-btn" id="hubExitBtn" title="Телепорт в Хаб">🚪 Хаб</button>
+</div>
+
+<!-- Панель отряда (до 5 героев) -->
+<div class="party-bar" id="partyBar" style="display: none;"></div>
+
+<div class="wrap">
+  <canvas id="game"></canvas>
+  <div class="log-bar">
+    <div class="log-left" id="log"></div>
+    <div class="log-right" id="lootLog"></div>
+  </div>
+</div>
+
+
+<!-- Полоска опыта -->
+<div class="exp-wrap" id="expWrap" style="display: none;">
+  <div class="exp-level" id="expLevel">Ур. 1</div>
+  <div class="exp-bar-bg"><div class="exp-bar-fill" id="expFill"></div></div>
+  <div class="exp-text" id="expText">0 / 5</div>
+</div>
+
+<!-- Панель 4 активных умений + 2 быстрых слота расходников -->
+<div class="action-bar" id="actionBar" style="display: none;">
+  <div style="display:flex; gap:4px; align-items:center;">
+    <button class="skill-info-btn" id="skillInfoBtn" title="Описание умений героя">?</button>
+    <div class="skill-slots" id="skillSlots"></div>
+  </div>
+  <div class="quick-slots" id="quickSlots"></div>
+</div>
+
+
+<!-- Управление -->
+<div class="controls" id="gameControls" style="display: none;">
+  <button class="c-wait" id="waitBtn">Ждать</button>
+  <button class="c-up" data-dir="up">▲</button>
+  <button class="c-inv" id="invBtn">🎒</button>
+  <button class="c-left" data-dir="left">◀</button>
+  <button class="c-down" data-dir="down">▼</button>
+  <button class="c-right" data-dir="right">▶</button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<script src="config.js"></script>
+<script src="classes.js"></script>
+<script src="items.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
